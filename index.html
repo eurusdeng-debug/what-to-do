@@ -4,6 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>今天做点什么？可爱二次元简笔画活动骰子</title>
+  <!-- 社交分享卡片信息 (Open Graph) -->
+  <meta property="og:title" content="今天做点什么？可爱活动骰子" />
+  <meta property="og:description" content="纠结的时候就掷一下！20种二次元简笔画小确幸等你抽～" />
+  <meta property="og:type" content="website" />
   <style>
     :root {
       --bg: #fffdf7;
@@ -47,26 +51,10 @@
       margin: 0 auto;
     }
 
-    /* 顶部手账风标题区 */
     .header {
       text-align: center;
       margin-bottom: 18px;
       position: relative;
-    }
-
-    .doodle-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: var(--butter);
-      border: 2.5px solid var(--ink);
-      border-radius: 999px;
-      padding: 4px 14px;
-      font-size: 13px;
-      font-weight: 700;
-      box-shadow: var(--shadow-sm);
-      margin-bottom: 10px;
-      transform: rotate(-1.5deg);
     }
 
     h1 {
@@ -83,7 +71,6 @@
       color: var(--ink-soft);
     }
 
-    /* 骰子主舞台 */
     .stage {
       background: var(--card);
       border: 3px solid var(--ink);
@@ -117,7 +104,6 @@
       z-index: 1;
     }
 
-    /* 可爱二次元简笔画骰子 */
     .dice-wrap {
       perspective: 600px;
     }
@@ -178,7 +164,6 @@
       box-shadow: 0 0 0 1.5px var(--ink);
     }
 
-    /* 主按钮 */
     .roll-btn {
       appearance: none;
       background: var(--mint);
@@ -214,7 +199,6 @@
       cursor: wait;
     }
 
-    /* 结果展示条 */
     .result-box {
       width: 100%;
       max-width: 560px;
@@ -279,7 +263,6 @@
       margin-top: 2px;
     }
 
-    /* 工具栏：筛选 + 编辑 */
     .toolbar {
       display: flex;
       align-items: center;
@@ -332,7 +315,6 @@
       box-shadow: var(--shadow-sm);
     }
 
-    /* 自定义编辑抽屉 */
     .editor-panel {
       display: none;
       background: #fff;
@@ -382,7 +364,6 @@
       box-shadow: 2px 2px 0 var(--ink);
     }
 
-    /* 14 个活动卡片网格 */
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(126px, 1fr));
@@ -490,7 +471,6 @@
       color: var(--ink);
     }
 
-    /* 彩纸画布 */
     #confetti-canvas {
       position: fixed;
       inset: 0;
@@ -523,7 +503,6 @@
 
   <div class="app">
     <header class="header">
-      <div class="doodle-badge">✎ 二次元手绘简笔画 · 14 种小确幸</div>
       <h1>今天做点什么？</h1>
       <p class="subtitle">纠结的时候就掷一下骰子，连续两次不会抽到同一项哦～</p>
     </header>
@@ -552,7 +531,7 @@
 
     <div class="toolbar">
       <div class="filters" id="filters">
-        <button class="chip active" data-cat="all">全部 (14)</button>
+        <button class="chip active" data-cat="all">全部 (20)</button>
         <button class="chip" data-cat="户外">户外</button>
         <button class="chip" data-cat="室内">室内</button>
         <button class="chip" data-cat="社交">社交</button>
@@ -562,7 +541,7 @@
 
     <div class="editor-panel" id="editorPanel">
       <form class="editor-form" id="addForm">
-        <input type="text" id="newName" placeholder="输入新活动名称（如：看电影）" maxlength="10" required />
+        <input type="text" id="newName" placeholder="输入新活动名称（如：看展）" maxlength="10" required />
         <select id="newCat">
           <option value="户外">户外</option>
           <option value="室内">室内</option>
@@ -576,12 +555,11 @@
     <main class="grid" id="grid"></main>
 
     <footer class="footer">
-      独立单文件网页 · 可直接加入 Chrome 书签收藏 · 所有自定义修改自动保存在本地浏览器
+      独立单文件网页 · 可直接加入 Safari/Chrome 书签收藏 · 所有自定义修改自动保存在本地浏览器
     </footer>
   </div>
 
   <script>
-    // 统一风格：二次元手绘简笔画 SVG（粗圆润深棕线稿 + 淡彩腮红 + 奶油配色）
     const SVGS = {
       tennis: `<svg viewBox="0 0 80 80" fill="none" stroke="#3b2f2f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
         <ellipse cx="34" cy="30" rx="16" ry="20" transform="rotate(-28 34 30)" fill="#fff5eb"/>
@@ -711,6 +689,47 @@
         <path d="M56 16c-4 0-6 3-6 6 0 4 6 9 6 9s6-5 6-9c0-3-2-6-6-6z" fill="#ff8c73"/>
         <circle cx="56" cy="22" r="2" fill="#fff" stroke="none"/>
       </svg>`,
+      piggyeat: `<svg viewBox="0 0 80 80" fill="none" stroke="#3b2f2f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+        <ellipse cx="40" cy="40" rx="23" ry="19" fill="#ffd6e0"/>
+        <path d="M22 28l-3-10 11 5M58 28l3-10-11 5" fill="#ffb7a5"/>
+        <circle cx="31" cy="36" r="2" fill="#3b2f2f" stroke="none"/><circle cx="49" cy="36" r="2" fill="#3b2f2f" stroke="none"/>
+        <ellipse cx="40" cy="43" rx="8" ry="5.5" fill="#ffb7a5"/>
+        <circle cx="37.5" cy="43" r="1.4" fill="#3b2f2f" stroke="none"/><circle cx="42.5" cy="43" r="1.4" fill="#3b2f2f" stroke="none"/>
+        <path d="M22 57h36" stroke-width="2.8"/>
+        <path d="M31 54c3 3 15 3 18 0" stroke="#ff8c73" stroke-width="2.4"/>
+        <path d="M63 22l2 4 4 2-4 2-2 4-2-4-4-2 4-2z" fill="#ffe680" stroke-width="1.5"/>
+      </svg>`,
+      movie: `<svg viewBox="0 0 80 80" fill="none" stroke="#3b2f2f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="14" y="34" width="52" height="30" rx="6" fill="#dfd4f8"/>
+        <path d="M14 34l8-16h44l-4 16z" fill="#ffeaa0"/>
+        <path d="M26 18l-4 16M38 18l-4 16M50 18l-4 16M62 18l-4 16" stroke-width="2.6"/>
+        <polygon points="35,43 35,56 48,49.5" fill="#ff8c73"/>
+      </svg>`,
+      drink: `<svg viewBox="0 0 80 80" fill="none" stroke="#3b2f2f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20 20h40l-16 24v18M28 62h24" fill="#ffe680"/>
+        <path d="M25 27h30l-7 10H32z" fill="#ffb7a5"/>
+        <path d="M46 24l8-12 6 2" stroke="#7bc496" stroke-width="2.6"/>
+        <circle cx="62" cy="34" r="3" fill="#cde8f9"/><circle cx="18" cy="40" r="2.5" fill="#ffd6e0"/>
+      </svg>`,
+      guitar: `<svg viewBox="0 0 80 80" fill="none" stroke="#3b2f2f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M47 33l15-15 6 6-15 15" fill="#ffeaa0"/>
+        <path d="M36 35c-7 0-12 4-14 10-5 2-9 7-9 13 0 7 6 12 13 12 6 0 11-4 13-9 6-2 10-7 10-14 0-5-3-9-8-11l-5 5z" fill="#ffb7a5"/>
+        <circle cx="38" cy="52" r="5" fill="#fff5eb"/>
+        <path d="M26 56l8 8" stroke-width="2.2"/>
+      </svg>`,
+      sleep: `<svg viewBox="0 0 80 80" fill="none" stroke="#3b2f2f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M54 20a18 18 0 1 0 10 33A15 15 0 0 1 54 20z" fill="#ffe680"/>
+        <path d="M14 54h52v8H14z" fill="#dfd4f8"/>
+        <path d="M18 46h18v8H18z" fill="#fff5eb"/>
+        <path d="M36 48h26v6H36z" fill="#cde8f9"/>
+        <path d="M24 22h11l-11 9h11M40 14h8l-8 7h8" stroke="#ff8c73" stroke-width="2.4"/>
+      </svg>`,
+      gaming: `<svg viewBox="0 0 80 80" fill="none" stroke="#3b2f2f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M22 30h36c9 0 14 7 14 17 0 9-5 14-10 14-5 0-8-5-12-8H32c-4 3-7 8-12 8-5 0-10-5-10-14 0-10 5-17 14-17z" fill="#cde8f9"/>
+        <path d="M27 42v10M22 47h10" stroke-width="3"/>
+        <circle cx="52" cy="43" r="2.6" fill="#ffb7a5"/><circle cx="58" cy="49" r="2.6" fill="#ffe680"/>
+        <circle cx="46" cy="49" r="2.6" fill="#c8ebd4"/><circle cx="52" cy="55" r="2.6" fill="#dfd4f8"/>
+      </svg>`,
       custom: `<svg viewBox="0 0 80 80" fill="none" stroke="#3b2f2f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
         <path d="M40 12l7 16 17 2-13 12 3 17-14-8-14 8 3-17-13-12 17-2z" fill="#ffe680"/>
         <circle cx="35" cy="37" r="2" fill="#3b2f2f" stroke="none"/><circle cx="45" cy="37" r="2" fill="#3b2f2f" stroke="none"/>
@@ -732,10 +751,16 @@
       { id: 11, name: "骚扰新朋友", cat: "社交", icon: "newfriend", desc: "主动破冰打个招呼，说不定能开启新故事～" },
       { id: 12, name: "购物", cat: "户外", icon: "shopping", desc: "去逛逛街或挑件小心头好，奖励认真生活的自己。" },
       { id: 13, name: "插花", cat: "室内", icon: "flowers", desc: "买束新鲜花材修剪摆瓶，把春天带回家里。" },
-      { id: 14, name: "城市漫游", cat: "户外", icon: "citywalk", desc: "不设目的地随便走走，发现藏在巷子里的惊喜小店。" }
+      { id: 14, name: "城市漫游", cat: "户外", icon: "citywalk", desc: "不设目的地随便走走，发现藏在巷子里的惊喜小店。" },
+      { id: 15, name: "猪猪进食", cat: "室内", icon: "piggyeat", desc: "吃顿好吃的犒劳自己，幸福感直接拉满。" },
+      { id: 16, name: "看电影", cat: "室内", icon: "movie", desc: "挑一部想看很久的片子，关灯沉浸两小时。" },
+      { id: 17, name: "喝酒", cat: "社交", icon: "drink", desc: "小酌一杯放松一下，微醺刚刚好。" },
+      { id: 18, name: "练吉他", cat: "室内", icon: "guitar", desc: "拿起琴练会和弦或曲子，手感会慢慢回来的。" },
+      { id: 19, name: "睡大觉", cat: "室内", icon: "sleep", desc: "拉上窗帘补个觉，电量满格再出发。" },
+      { id: 20, name: "打游戏", cat: "室内", icon: "gaming", desc: "开一局快乐游戏，顺便赢一把！" }
     ];
 
-    const STORAGE_KEY = "cute_activity_dice_v2";
+    const STORAGE_KEY = "cute_activity_dice_v3";
     let activities = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null") || DEFAULT_ACTIVITIES;
     let currentCat = "all";
     let lastPickedId = null;
@@ -836,7 +861,6 @@
       resultBox.classList.add("pop");
     }
 
-    // 彩带粒子特效
     const canvas = document.getElementById("confetti-canvas");
     const ctx = canvas.getContext("2d");
     let confetti = [];
@@ -898,7 +922,6 @@
       diceEl.classList.add("rolling");
       resultLabel.textContent = "骰子骨碌碌滚动中……";
 
-      // 随机选定目标（避免连续两次相同）
       let candidates = pool.length > 1 ? pool.filter(a => a.id !== lastPickedId) : pool;
       const target = candidates[Math.floor(Math.random() * candidates.length)];
 
@@ -967,8 +990,7 @@
       showResult(activities[activities.length - 1], "已加入抽选池 ✨");
     });
 
-    // 初始化
-    resultSvg.innerHTML = SVGS.flowers;
+    resultSvg.innerHTML = SVGS.piggyeat;
     renderGrid();
   </script>
 </body>
